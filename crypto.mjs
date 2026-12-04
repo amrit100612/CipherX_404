@@ -8,6 +8,20 @@ function base64(bytes) {
 }
 export const generate = () => base64(random(24));
 
+const prefix = "CX1.";
+
+export function parseEncryptedMessage(text) {
+  try {
+    const token = text.trim();
+    if (!/^CX1\.[A-Za-z0-9+/]+={0,2}$/.test(token)) throw Error();
+    const bytes = Uint8Array.from(atob(token.slice(prefix.length)), c => c.charCodeAt(0));
+    if (bytes.length < 45) throw Error();
+    return bytes;
+  } catch {
+    throw Error("Choose or paste a complete CipherX message starting with CX1.");
+  }
+}
+
 export async function modern(tool, decrypt, text, passphrase) {
   if (!globalThis.crypto?.subtle) throw Error("Use HTTPS or localhost.");
   if (tool === "hash") {
@@ -15,20 +29,12 @@ export async function modern(tool, decrypt, text, passphrase) {
     return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
   }
   if (!passphrase || (!decrypt && passphrase.length < 16)) throw Error("Enter the original passphrase or use at least 16 characters for encryption.");
-  const prefix = "CX1.";
   let salt, iv, data;
   if (decrypt) {
-    try {
-      const token = text.trim();
-      if (!token.startsWith(prefix)) throw Error();
-      const bytes = Uint8Array.from(atob(token.slice(4)), c => c.charCodeAt(0));
-      if (bytes.length < 45) throw Error();
-      salt = bytes.slice(0, 16);
-      iv = bytes.slice(16, 28);
-      data = bytes.slice(28);
-    } catch {
-      throw Error("Paste a complete encrypted message starting with CX1.");
-    }
+    const bytes = parseEncryptedMessage(text);
+    salt = bytes.slice(0, 16);
+    iv = bytes.slice(16, 28);
+    data = bytes.slice(28);
   } else {
     salt = random(16);
     iv = random(12);

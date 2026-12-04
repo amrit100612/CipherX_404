@@ -9,24 +9,28 @@
 <script type="module" src="./app.js"></script>
 </head>
 <body>
-<header><div class="wrap brand"><span class="mark" aria-hidden="true">CX</span> CipherX</div></header>
+<header><div class="wrap brand">CipherX-404</div></header>
 <main class="wrap">
-<h1>Cryptography workspace</h1>
-<p>Encrypt a message, fingerprint text, or explore a classical cipher. Your input stays in this browser tab.</p>
+<h1 id="workspaceTitle">Encrypt text</h1>
+<p>Your messages and passphrases stay in this browser tab.</p>
 <form id="tool">
 <fieldset id="controls">
-<div class="settings">
-<div><label for="algorithm">Tool</label><select id="algorithm">
+<div class="settings"><div class="toolbar">
+<div><label class="sr-only" for="algorithm">Tools</label><select id="algorithm">
 <optgroup label="Modern cryptography"><option value="aes">AES-256-GCM</option><option value="hash">SHA-256 fingerprint</option></optgroup>
 <optgroup label="Classical ciphers"><option value="caesar">Caesar</option><option value="hill">Hill</option><option value="playfair">Playfair</option><option value="rail">Rail Fence</option></optgroup>
 </select></div>
-<div id="modeField"><label for="mode">Operation</label><select id="mode"><option value="encrypt">Encrypt</option><option value="decrypt">Decrypt</option></select></div>
+<div id="modeField" class="segments" role="group" aria-label="Operation">
+<input type="radio" name="mode" id="encrypt" value="encrypt" checked><label for="encrypt">Encrypt</label>
+<input type="radio" name="mode" id="decrypt" value="decrypt"><label for="decrypt">Decrypt</label>
+</div>
+</div>
 <div id="keyField"><label id="keyLabel" for="key">Passphrase</label><div class="key-row"><input id="key" type="password" autocomplete="off" spellcheck="false"><button type="button" id="reveal">Show</button><button type="button" id="generate">Generate</button></div></div>
 </div>
 <p id="hint"></p>
 <div class="editors">
-<div><label id="inputLabel" for="source">Input</label><textarea id="source" spellcheck="false" maxlength="2000000" required></textarea></div>
-<div><label for="result">Result</label><textarea id="result" readonly placeholder="Your result will appear here."></textarea></div>
+<div><div class="editor-heading"><label id="inputLabel" for="source">Input</label><button type="button" id="load" hidden>Open encrypted file</button><input type="file" id="file" accept=".cipherx,.txt" hidden></div><textarea id="source" spellcheck="false" maxlength="2000000" required></textarea></div>
+<div><div class="editor-heading"><label for="result">Result</label><button type="button" id="save" hidden disabled>Save encrypted file</button></div><textarea id="result" readonly placeholder="Your result will appear here."></textarea></div>
 </div>
 <div class="actions"><button class="primary" id="submit" type="submit">Encrypt</button><button type="button" id="reuse" disabled>Use result as input</button><button type="button" id="copy" disabled>Copy result</button><button type="button" id="clear">Clear</button></div>
 </fieldset>
