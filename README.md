@@ -38,17 +38,7 @@ python -m http.server 8000
 
 Open [localhost:8000](http://localhost:8000). Web Crypto requires HTTPS or localhost. The app uses plain HTML, CSS, and JavaScript and requires zero package installs.
 
-## Deploy on Vercel
-
-Import the GitHub repository and keep **Root Directory** at the repository root. If the app lives inside a larger repository, choose the folder containing `index.html` and `vercel.json`. The included config sets static hosting and response headers. No environment variables are required.
-
 ## How encryption works
 
 CipherX derives an AES-256 key from your passphrase with PBKDF2-HMAC-SHA-256 and 600,000 iterations. Each encryption uses a fresh 16-byte salt and 12-byte IV. The `CX1.` token packages the salt, IV, and authenticated ciphertext as Base64. The `.cipherx` file stores that same token. AES encryption accepts up to 1 MB of UTF-8 text.
 
-| File | Purpose |
-| --- | --- |
-| `index.html` and `styles.css` | Workspace layout and responsive styling |
-| `app.js` | Form state, copy actions, and file import/export |
-| `crypto.mjs` | Cipher implementations and encrypted message parsing |
-| `vercel.json` | Vercel hosting configuration |
